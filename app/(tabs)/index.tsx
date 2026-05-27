@@ -1,18 +1,17 @@
+import { Accelerometer } from "expo-sensors";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { Accelerometer } from "expo-sensors";
-
 export default function HomeScreen() {
-  const [time, setTime] = useState(0);
-  const [running, setRunning] = useState(false);
+  const [tid, setTid] = useState(0);
+  const [kører, setKører] = useState(false);
 
   useEffect(() => {
     const sub = Accelerometer.addListener((data) => {
       const force = Math.abs(data.x) + Math.abs(data.y) + Math.abs(data.z);
 
       if (force > 2.5) {
-        setRunning((prev) => !prev);
+        setKører((prev) => !prev);
       }
     });
 
@@ -22,14 +21,14 @@ export default function HomeScreen() {
   useEffect(() => {
     let interval: any;
 
-    if (running) {
+    if (kører) {
       interval = setInterval(() => {
-        setTime((t) => t + 1);
+        setTid((t) => t + 1);
       }, 1000);
     }
 
     return () => clearInterval(interval);
-  }, [running]);
+  }, [kører]);
 
   return (
     <View
@@ -37,56 +36,69 @@ export default function HomeScreen() {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: running ? "#1abc9c" : "#111",
+        backgroundColor: kører ? "#1abc9c" : "#111",
+        padding: 20,
       }}
     >
       <Text
         style={{
-          color: "white",
           fontSize: 35,
+          color: "white",
           fontWeight: "bold",
         }}
       >
-        Workout Timer 💪
+        Trænings Timer 💪
       </Text>
 
       <Text
         style={{
+          fontSize: 80,
           color: "white",
-          fontSize: 70,
-          marginVertical: 20,
+          marginVertical: 30,
+          fontWeight: "bold",
         }}
       >
-        {time}s
+        {tid}s
       </Text>
 
       <Pressable
-        onPress={() => setRunning(!running)}
+        onPress={() => setKører(!kører)}
         style={{
           backgroundColor: "#e74c3c",
-          paddingHorizontal: 30,
-          paddingVertical: 15,
-          borderRadius: 15,
+          paddingHorizontal: 35,
+          paddingVertical: 18,
+          borderRadius: 20,
         }}
       >
         <Text
           style={{
             color: "white",
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: "bold",
           }}
         >
-          {running ? "STOP" : "START"}
+          {kører ? "STOP" : "START"}
         </Text>
       </Pressable>
 
       <Text
         style={{
           color: "white",
-          marginTop: 20,
+          marginTop: 25,
+          fontSize: 18,
         }}
       >
-        Shake phone to start/stop ⚡
+        {kører ? "Træning i gang 🟢" : "Pause 🔴"}
+      </Text>
+
+      <Text
+        style={{
+          color: "#ccc",
+          marginTop: 15,
+          textAlign: "center",
+        }}
+      >
+        Ryst telefonen for at starte eller stoppe ⚡
       </Text>
     </View>
   );

@@ -34,11 +34,19 @@ export default function WorkoutsScreen() {
           flex: 1,
           justifyContent: "center",
           alignItems: "center",
+          backgroundColor: "#111",
         }}
       >
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color="white" />
 
-        <Text>Loading workouts...</Text>
+        <Text
+          style={{
+            color: "white",
+            marginTop: 20,
+          }}
+        >
+          Henter træninger...
+        </Text>
       </View>
     );
   }
@@ -47,28 +55,36 @@ export default function WorkoutsScreen() {
     <View
       style={{
         flex: 1,
-        padding: 10,
-        backgroundColor: "#f4f4f4",
+        backgroundColor: "#111",
+        padding: 15,
       }}
     >
+      <Text
+        style={{
+          color: "white",
+          fontSize: 30,
+          fontWeight: "bold",
+          marginBottom: 20,
+        }}
+      >
+        Workouts 🔥
+      </Text>
+
       <FlatList
         data={workouts}
         keyExtractor={(item: any) => item.id.toString()}
         renderItem={({ item }: any) => (
           <View
             style={{
-              backgroundColor: "#fff",
+              backgroundColor: "#1f1f1f",
               padding: 20,
-              marginBottom: 12,
-              borderRadius: 16,
-              shadowColor: "#000",
-              shadowOpacity: 0.1,
-              shadowRadius: 6,
-              elevation: 4,
+              marginBottom: 15,
+              borderRadius: 18,
             }}
           >
             <Text
               style={{
+                color: "white",
                 fontSize: 18,
                 fontWeight: "bold",
               }}

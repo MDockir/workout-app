@@ -17,22 +17,44 @@ export default function SettingsScreen() {
     <View
       style={{
         flex: 1,
+        backgroundColor: "#111",
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#111",
+        padding: 20,
       }}
     >
       <Text
         style={{
           color: "white",
-          fontSize: 25,
-          marginBottom: 20,
+          fontSize: 35,
+          fontWeight: "bold",
+          marginBottom: 30,
         }}
       >
-        Dark Mode 🌙
+        Indstillinger ⚙️
       </Text>
 
-      <Switch value={dark} onValueChange={toggle} />
+      <View
+        style={{
+          backgroundColor: "#1f1f1f",
+          padding: 25,
+          borderRadius: 20,
+          width: "100%",
+          alignItems: "center",
+        }}
+      >
+        <Text
+          style={{
+            color: "white",
+            fontSize: 22,
+            marginBottom: 15,
+          }}
+        >
+          Dark Mode 🌙
+        </Text>
+
+        <Switch value={dark} onValueChange={toggle} />
+      </View>
     </View>
   );
 }
